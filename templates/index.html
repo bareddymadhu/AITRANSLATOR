@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transluxe - Smart Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar glass">
+    <div>
+      <p class="eyebrow">Smart Translation Studio</p>
+      <h1>Translate text with a modern, responsive workflow.</h1>
+      <p class="subtitle">Auto-detect languages, speak translations aloud, save favorites, and keep everything in sync.</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle dark mode">🌙</button>
+      <a class="secondary-button" href="/health" target="_blank" rel="noopener">API Status</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="translator-shell glass">
+      <div class="translator-grid">
+      <article class="panel translator-pane translator-pane-left">
+        <div class="panel-header">
+          <div>
+            <span class="panel-label">Source Language</span>
+            <h2>Input</h2>
+          </div>
+          <div class="panel-tools">
+            <button id="swapLanguages" class="tool-button" type="button">Swap</button>
+            <button id="clearText" class="tool-button" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Language search</span>
+            <input id="sourceSearch" type="text" placeholder="Search source language">
+          </label>
+          <label class="field">
+            <span>Source language</span>
+            <select id="sourceLanguage"></select>
+          </label>
+        </div>
+
+        <div class="textarea-card">
+          <textarea id="sourceText" maxlength="5000" placeholder="Enter text to translate..."></textarea>
+          <div class="textarea-meta">
+            <span id="charCount">0 / 5000</span>
+            <span id="wordCount">0 words</span>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button id="startVoiceInput" class="voice-button" type="button">🎤 Speak</button>
+          <button id="playSource" class="ghost-button" type="button">Play source</button>
+          <div class="confidence-box">
+            <span>Auto-detect confidence</span>
+            <strong id="confidenceValue">--</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel translator-pane translator-pane-right">
+        <div class="panel-header">
+          <div>
+            <span class="panel-label">Target Language</span>
+            <h2>Translation</h2>
+          </div>
+          <div class="panel-tools">
+            <button id="favoriteTranslation" class="tool-button" type="button">Favorite</button>
+            <button id="downloadTranslation" class="tool-button" type="button">Download</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Language search</span>
+            <input id="targetSearch" type="text" placeholder="Search target language">
+          </label>
+          <label class="field">
+            <span>Target language</span>
+            <select id="targetLanguage"></select>
+          </label>
+        </div>
+
+        <div class="textarea-card output-card">
+          <textarea id="translatedText" readonly placeholder="Translation will appear here..."></textarea>
+          <div class="textarea-meta">
+            <span id="translatedChars">0 chars</span>
+            <span id="translatedWords">0 words</span>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button id="copyTranslation" class="primary-button" type="button">Copy Translation</button>
+          <button id="playTranslation" class="ghost-button" type="button">Play translation</button>
+          <button id="savePreferences" class="ghost-button" type="button">Save settings</button>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="status-row">
+      <div class="status-card glass">
+        <div>
+          <span class="panel-label">Real-time translation</span>
+          <h3 id="statusTitle">Ready</h3>
+        </div>
+        <div class="loading-wrap" id="loadingWrap" aria-hidden="true">
+          <span class="spinner"></span>
+          <span>Translating...</span>
+        </div>
+      </div>
+      <div class="status-card glass">
+        <div>
+          <span class="panel-label">Detected source</span>
+          <h3 id="detectedLanguage">Auto Detect</h3>
+        </div>
+        <p id="statusMessage">Type to begin translating.</p>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <article class="glass feature-card">
+        <div class="section-head">
+          <h3>Recent Translations</h3>
+          <div class="section-actions">
+            <span class="section-tag">Saved locally</span>
+            <button id="clearHistory" class="tool-button" type="button">Clear history</button>
+          </div>
+        </div>
+        <div id="historyList" class="list-stack"></div>
+      </article>
+
+      <article class="glass feature-card">
+        <div class="section-head">
+          <h3>Favorites</h3>
+          <span class="section-tag">Quick access</span>
+        </div>
+        <div id="favoritesList" class="list-stack"></div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
