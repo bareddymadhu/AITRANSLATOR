@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: transluxe-smart-translator
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_PATH
+        value: /var/data/database.db
+      - key: LIBRETRANSLATE_URL
+        value: https://libretranslate.com
+      - key: TRANSLATION_TIMEOUT
+        value: "20"
+    disk:
+      name: transluxe-data
+      mountPath: /var/data
+      sizeGB: 1
